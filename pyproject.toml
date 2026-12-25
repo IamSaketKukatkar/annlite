@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "annlite"
+version = "0.1.0"
+description = "Approximate nearest-neighbour vector search from the papers: HNSW, IVF-Flat and IVF-PQ with a checksummed index file, deletes, filtered search and a recall-versus-speed benchmark."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saket Kukatkar" }]
+keywords = ["vector-search", "nearest-neighbor", "hnsw", "ivf", "product-quantization", "ann", "retrieval"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2.7", "bandit>=1.7"]
+# Only for scripts/compare_reference.py and scripts/convert_hdf5.py.
+# Never imported by the package itself.
+compare = ["hnswlib>=0.8", "faiss-cpu>=1.8", "h5py>=3.10"]
+
+[project.scripts]
+annlite = "annlite.cli:main"
+
+[tool.setuptools]
+packages = ["annlite"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# S603: the tests start this project's own interpreter with a fixed argv.
+"tests/*" = ["S101", "S311", "S603"]
+# Seeded pseudo-random numbers pick HNSW levels. Nothing here is security sensitive.
+"annlite/hnsw.py" = ["S311"]
+"scripts/*" = ["S101", "S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

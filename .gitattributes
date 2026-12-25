@@ -1,0 +1,5 @@
+# Benchmark fixtures are binary: never convert line endings.
+tests/data/*.bvecs binary
+tests/data/*.fvecs binary
+tests/data/*.ivecs binary
+*.ann binary
