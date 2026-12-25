@@ -839,7 +839,7 @@ docs/results/          raw JSON from the runs quoted above
 
 The tests never touch the network; they use the 1.4 MB siftsmall slice in
 `tests/data` (see `tests/data/README.md` for where it came from) and seeded
-synthetic data. CI runs the same commands on Linux, macOS and Windows with
+synthetic data. CI runs the same commands on Linux and Windows with
 Python 3.11, 3.12 and 3.13, plus a recall gate (`annlite bench
 --min-recall 0.99`) on the shipped data. To rerun the large benchmarks:
 `pip install -e ".[dev,compare]"` then `sh scripts/reproduce.sh WORK_FOLDER`
