@@ -1,0 +1,37 @@
+{
+  "pq_m": 16,
+  "train": 65536,
+  "test": 100000,
+  "test_variance": 148056.3,
+  "rows": [
+    {
+      "encoded": "raw vector",
+      "nlist": null,
+      "mse": 10709.0
+    },
+    {
+      "encoded": "residual",
+      "nlist": 16,
+      "mse": 12184.5,
+      "residual_energy": 77257.7
+    },
+    {
+      "encoded": "residual",
+      "nlist": 256,
+      "mse": 11217.0,
+      "residual_energy": 58696.1
+    },
+    {
+      "encoded": "residual",
+      "nlist": 1000,
+      "mse": 10520.0,
+      "residual_energy": 52169.2
+    },
+    {
+      "encoded": "residual",
+      "nlist": 4096,
+      "mse": 9929.2,
+      "residual_energy": 46817.4
+    }
+  ]
+}
