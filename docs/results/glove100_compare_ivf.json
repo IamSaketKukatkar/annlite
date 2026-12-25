@@ -1,0 +1,316 @@
+{
+  "base_vectors": 1183514,
+  "dim": 100,
+  "queries": 2000,
+  "metric": "cosine",
+  "params": {
+    "M": 16,
+    "ef_construction": 200,
+    "nlist": 1088,
+    "pq_m": 10
+  },
+  "versions": {
+    "faiss": "1.16.1",
+    "hnswlib": "unknown",
+    "numpy": "2.5.5"
+  },
+  "machine": {
+    "load_average_1_5_15_min": [
+      8.66,
+      7.82,
+      11.1
+    ],
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 10,
+    "blas_thread_env": {
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "rows": [
+    {
+      "library": "annlite",
+      "index": "ivf",
+      "build_seconds": 16.5,
+      "build_threads": 1,
+      "search": "nprobe=1",
+      "recall@10": 0.3803,
+      "qps": 20920.5,
+      "cpu_ms": 0.0478
+    },
+    {
+      "library": "annlite",
+      "index": "ivf",
+      "build_seconds": 16.5,
+      "build_threads": 1,
+      "search": "nprobe=2",
+      "recall@10": 0.5065,
+      "qps": 15726.1,
+      "cpu_ms": 0.0636
+    },
+    {
+      "library": "annlite",
+      "index": "ivf",
+      "build_seconds": 16.5,
+      "build_threads": 1,
+      "search": "nprobe=4",
+      "recall@10": 0.6104,
+      "qps": 10074.9,
+      "cpu_ms": 0.0992
+    },
+    {
+      "library": "annlite",
+      "index": "ivf",
+      "build_seconds": 16.5,
+      "build_threads": 1,
+      "search": "nprobe=8",
+      "recall@10": 0.7069,
+      "qps": 6350.6,
+      "cpu_ms": 0.1573
+    },
+    {
+      "library": "annlite",
+      "index": "ivf",
+      "build_seconds": 16.5,
+      "build_threads": 1,
+      "search": "nprobe=16",
+      "recall@10": 0.7807,
+      "qps": 3828.3,
+      "cpu_ms": 0.2611
+    },
+    {
+      "library": "annlite",
+      "index": "ivf",
+      "build_seconds": 16.5,
+      "build_threads": 1,
+      "search": "nprobe=32",
+      "recall@10": 0.8452,
+      "qps": 2174.4,
+      "cpu_ms": 0.4597
+    },
+    {
+      "library": "annlite",
+      "index": "ivf",
+      "build_seconds": 16.5,
+      "build_threads": 1,
+      "search": "nprobe=64",
+      "recall@10": 0.9033,
+      "qps": 1188.8,
+      "cpu_ms": 0.8408
+    },
+    {
+      "library": "annlite",
+      "index": "ivfpq",
+      "build_seconds": 38.2,
+      "build_threads": 1,
+      "search": "nprobe=1",
+      "recall@10": 0.1994,
+      "qps": 16003.7,
+      "cpu_ms": 0.0625
+    },
+    {
+      "library": "annlite",
+      "index": "ivfpq",
+      "build_seconds": 38.2,
+      "build_threads": 1,
+      "search": "nprobe=2",
+      "recall@10": 0.2397,
+      "qps": 9831.0,
+      "cpu_ms": 0.1017
+    },
+    {
+      "library": "annlite",
+      "index": "ivfpq",
+      "build_seconds": 38.2,
+      "build_threads": 1,
+      "search": "nprobe=4",
+      "recall@10": 0.2627,
+      "qps": 5544.5,
+      "cpu_ms": 0.1803
+    },
+    {
+      "library": "annlite",
+      "index": "ivfpq",
+      "build_seconds": 38.2,
+      "build_threads": 1,
+      "search": "nprobe=8",
+      "recall@10": 0.2801,
+      "qps": 3096.8,
+      "cpu_ms": 0.3228
+    },
+    {
+      "library": "annlite",
+      "index": "ivfpq",
+      "build_seconds": 38.2,
+      "build_threads": 1,
+      "search": "nprobe=16",
+      "recall@10": 0.2888,
+      "qps": 1681.8,
+      "cpu_ms": 0.5943
+    },
+    {
+      "library": "annlite",
+      "index": "ivfpq",
+      "build_seconds": 38.2,
+      "build_threads": 1,
+      "search": "nprobe=32",
+      "recall@10": 0.2962,
+      "qps": 891.5,
+      "cpu_ms": 1.1212
+    },
+    {
+      "library": "annlite",
+      "index": "ivfpq",
+      "build_seconds": 38.2,
+      "build_threads": 1,
+      "search": "nprobe=64",
+      "recall@10": 0.2987,
+      "qps": 468.0,
+      "cpu_ms": 2.1358
+    },
+    {
+      "library": "faiss",
+      "index": "ivf",
+      "build_seconds": 0.7,
+      "build_threads": 10,
+      "search": "nprobe=1",
+      "recall@10": 0.3768,
+      "qps": 41044.5,
+      "cpu_ms": 0.0244
+    },
+    {
+      "library": "faiss",
+      "index": "ivf",
+      "build_seconds": 0.7,
+      "build_threads": 10,
+      "search": "nprobe=2",
+      "recall@10": 0.5029,
+      "qps": 34661.4,
+      "cpu_ms": 0.0288
+    },
+    {
+      "library": "faiss",
+      "index": "ivf",
+      "build_seconds": 0.7,
+      "build_threads": 10,
+      "search": "nprobe=4",
+      "recall@10": 0.6222,
+      "qps": 21723.7,
+      "cpu_ms": 0.046
+    },
+    {
+      "library": "faiss",
+      "index": "ivf",
+      "build_seconds": 0.7,
+      "build_threads": 10,
+      "search": "nprobe=8",
+      "recall@10": 0.7205,
+      "qps": 12537.1,
+      "cpu_ms": 0.0797
+    },
+    {
+      "library": "faiss",
+      "index": "ivf",
+      "build_seconds": 0.7,
+      "build_threads": 10,
+      "search": "nprobe=16",
+      "recall@10": 0.8014,
+      "qps": 6511.3,
+      "cpu_ms": 0.1535
+    },
+    {
+      "library": "faiss",
+      "index": "ivf",
+      "build_seconds": 0.7,
+      "build_threads": 10,
+      "search": "nprobe=32",
+      "recall@10": 0.8713,
+      "qps": 2998.9,
+      "cpu_ms": 0.3333
+    },
+    {
+      "library": "faiss",
+      "index": "ivf",
+      "build_seconds": 0.7,
+      "build_threads": 10,
+      "search": "nprobe=64",
+      "recall@10": 0.9242,
+      "qps": 1546.7,
+      "cpu_ms": 0.6462
+    },
+    {
+      "library": "faiss",
+      "index": "ivfpq",
+      "build_seconds": 4.4,
+      "build_threads": 10,
+      "search": "nprobe=1",
+      "recall@10": 0.1699,
+      "qps": 26256.7,
+      "cpu_ms": 0.0381
+    },
+    {
+      "library": "faiss",
+      "index": "ivfpq",
+      "build_seconds": 4.4,
+      "build_threads": 10,
+      "search": "nprobe=2",
+      "recall@10": 0.1993,
+      "qps": 27563.4,
+      "cpu_ms": 0.0363
+    },
+    {
+      "library": "faiss",
+      "index": "ivfpq",
+      "build_seconds": 4.4,
+      "build_threads": 10,
+      "search": "nprobe=4",
+      "recall@10": 0.2184,
+      "qps": 25584.3,
+      "cpu_ms": 0.0391
+    },
+    {
+      "library": "faiss",
+      "index": "ivfpq",
+      "build_seconds": 4.4,
+      "build_threads": 10,
+      "search": "nprobe=8",
+      "recall@10": 0.2284,
+      "qps": 20272.2,
+      "cpu_ms": 0.0493
+    },
+    {
+      "library": "faiss",
+      "index": "ivfpq",
+      "build_seconds": 4.4,
+      "build_threads": 10,
+      "search": "nprobe=16",
+      "recall@10": 0.2349,
+      "qps": 13905.5,
+      "cpu_ms": 0.0719
+    },
+    {
+      "library": "faiss",
+      "index": "ivfpq",
+      "build_seconds": 4.4,
+      "build_threads": 10,
+      "search": "nprobe=32",
+      "recall@10": 0.2379,
+      "qps": 8567.9,
+      "cpu_ms": 0.1167
+    },
+    {
+      "library": "faiss",
+      "index": "ivfpq",
+      "build_seconds": 4.4,
+      "build_threads": 10,
+      "search": "nprobe=64",
+      "recall@10": 0.2397,
+      "qps": 5063.6,
+      "cpu_ms": 0.1974
+    }
+  ]
+}

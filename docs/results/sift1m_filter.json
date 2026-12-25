@@ -1,0 +1,149 @@
+{
+  "vectors": 1000000,
+  "ef": 100,
+  "machine": {
+    "load_average_1_5_15_min": [
+      2.18,
+      5.49,
+      9.68
+    ],
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 10,
+    "blas_thread_env": {
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "rows": [
+    {
+      "allowed_share": 0.5,
+      "allowed": 500000,
+      "mode": "graph walk",
+      "recall@10": 0.992,
+      "qps": 718.8,
+      "ms_per_query": 1.39,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.5,
+      "allowed": 500000,
+      "mode": "exact scan",
+      "recall@10": 1.0,
+      "qps": 27.5,
+      "ms_per_query": 36.35,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.2,
+      "allowed": 200000,
+      "mode": "graph walk",
+      "recall@10": 0.999,
+      "qps": 311.1,
+      "ms_per_query": 3.21,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.2,
+      "allowed": 200000,
+      "mode": "exact scan",
+      "recall@10": 1.0,
+      "qps": 50.8,
+      "ms_per_query": 19.69,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.1,
+      "allowed": 100000,
+      "mode": "graph walk",
+      "recall@10": 1.0,
+      "qps": 165.2,
+      "ms_per_query": 6.05,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.1,
+      "allowed": 100000,
+      "mode": "exact scan",
+      "recall@10": 1.0,
+      "qps": 95.2,
+      "ms_per_query": 10.5,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.05,
+      "allowed": 50000,
+      "mode": "graph walk",
+      "recall@10": 1.0,
+      "qps": 85.6,
+      "ms_per_query": 11.68,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.05,
+      "allowed": 50000,
+      "mode": "exact scan",
+      "recall@10": 1.0,
+      "qps": 208.7,
+      "ms_per_query": 4.79,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.03,
+      "allowed": 30000,
+      "mode": "graph walk",
+      "recall@10": 1.0,
+      "qps": 52.6,
+      "ms_per_query": 19.01,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.03,
+      "allowed": 30000,
+      "mode": "exact scan",
+      "recall@10": 1.0,
+      "qps": 428.0,
+      "ms_per_query": 2.34,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.01,
+      "allowed": 10000,
+      "mode": "graph walk",
+      "recall@10": 1.0,
+      "qps": 18.4,
+      "ms_per_query": 54.49,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.01,
+      "allowed": 10000,
+      "mode": "exact scan",
+      "recall@10": 1.0,
+      "qps": 1930.5,
+      "ms_per_query": 0.52,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.001,
+      "allowed": 1000,
+      "mode": "graph walk",
+      "recall@10": 1.0,
+      "qps": 2.3,
+      "ms_per_query": 442.0,
+      "empty_slots": 0
+    },
+    {
+      "allowed_share": 0.001,
+      "allowed": 1000,
+      "mode": "exact scan",
+      "recall@10": 1.0,
+      "qps": 18218.1,
+      "ms_per_query": 0.05,
+      "empty_slots": 0
+    }
+  ]
+}

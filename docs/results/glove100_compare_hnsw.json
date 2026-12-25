@@ -1,0 +1,216 @@
+{
+  "base_vectors": 1183514,
+  "dim": 100,
+  "queries": 10000,
+  "metric": "cosine",
+  "params": {
+    "M": 16,
+    "ef_construction": 200,
+    "nlist": 1088,
+    "pq_m": 10
+  },
+  "versions": {
+    "faiss": "1.16.1",
+    "hnswlib": "unknown",
+    "numpy": "2.5.5"
+  },
+  "machine": {
+    "load_average_1_5_15_min": [
+      10.46,
+      8.1,
+      11.28
+    ],
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 10,
+    "blas_thread_env": {
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "rows": [
+    {
+      "library": "annlite",
+      "index": "hnsw",
+      "build_seconds": 4188.5,
+      "build_threads": 1,
+      "search": "ef=10",
+      "recall@10": 0.475,
+      "qps": 7672.0,
+      "cpu_ms": 0.1303
+    },
+    {
+      "library": "annlite",
+      "index": "hnsw",
+      "build_seconds": 4188.5,
+      "build_threads": 1,
+      "search": "ef=20",
+      "recall@10": 0.5985,
+      "qps": 4888.0,
+      "cpu_ms": 0.2045
+    },
+    {
+      "library": "annlite",
+      "index": "hnsw",
+      "build_seconds": 4188.5,
+      "build_threads": 1,
+      "search": "ef=40",
+      "recall@10": 0.7033,
+      "qps": 2959.3,
+      "cpu_ms": 0.3378
+    },
+    {
+      "library": "annlite",
+      "index": "hnsw",
+      "build_seconds": 4188.5,
+      "build_threads": 1,
+      "search": "ef=80",
+      "recall@10": 0.7871,
+      "qps": 1704.8,
+      "cpu_ms": 0.5863
+    },
+    {
+      "library": "annlite",
+      "index": "hnsw",
+      "build_seconds": 4188.5,
+      "build_threads": 1,
+      "search": "ef=160",
+      "recall@10": 0.8499,
+      "qps": 943.6,
+      "cpu_ms": 1.0593
+    },
+    {
+      "library": "annlite",
+      "index": "hnsw",
+      "build_seconds": 4188.5,
+      "build_threads": 1,
+      "search": "ef=320",
+      "recall@10": 0.8985,
+      "qps": 500.9,
+      "cpu_ms": 1.9953
+    },
+    {
+      "library": "hnswlib",
+      "index": "hnsw",
+      "build_seconds": 93.2,
+      "build_threads": 10,
+      "search": "ef=10",
+      "recall@10": 0.4698,
+      "qps": 18704.1,
+      "cpu_ms": 0.0535
+    },
+    {
+      "library": "hnswlib",
+      "index": "hnsw",
+      "build_seconds": 93.2,
+      "build_threads": 10,
+      "search": "ef=20",
+      "recall@10": 0.5941,
+      "qps": 16763.9,
+      "cpu_ms": 0.0596
+    },
+    {
+      "library": "hnswlib",
+      "index": "hnsw",
+      "build_seconds": 93.2,
+      "build_threads": 10,
+      "search": "ef=40",
+      "recall@10": 0.7032,
+      "qps": 10379.5,
+      "cpu_ms": 0.0963
+    },
+    {
+      "library": "hnswlib",
+      "index": "hnsw",
+      "build_seconds": 93.2,
+      "build_threads": 10,
+      "search": "ef=80",
+      "recall@10": 0.7875,
+      "qps": 5985.7,
+      "cpu_ms": 0.167
+    },
+    {
+      "library": "hnswlib",
+      "index": "hnsw",
+      "build_seconds": 93.2,
+      "build_threads": 10,
+      "search": "ef=160",
+      "recall@10": 0.8502,
+      "qps": 3333.7,
+      "cpu_ms": 0.2999
+    },
+    {
+      "library": "hnswlib",
+      "index": "hnsw",
+      "build_seconds": 93.2,
+      "build_threads": 10,
+      "search": "ef=320",
+      "recall@10": 0.8988,
+      "qps": 2078.5,
+      "cpu_ms": 0.4809
+    },
+    {
+      "library": "faiss",
+      "index": "hnsw",
+      "build_seconds": 80.4,
+      "build_threads": 10,
+      "search": "ef=10",
+      "recall@10": 0.4761,
+      "qps": 26404.1,
+      "cpu_ms": 0.0379
+    },
+    {
+      "library": "faiss",
+      "index": "hnsw",
+      "build_seconds": 80.4,
+      "build_threads": 10,
+      "search": "ef=20",
+      "recall@10": 0.6012,
+      "qps": 24801.7,
+      "cpu_ms": 0.0403
+    },
+    {
+      "library": "faiss",
+      "index": "hnsw",
+      "build_seconds": 80.4,
+      "build_threads": 10,
+      "search": "ef=40",
+      "recall@10": 0.7067,
+      "qps": 17511.5,
+      "cpu_ms": 0.0571
+    },
+    {
+      "library": "faiss",
+      "index": "hnsw",
+      "build_seconds": 80.4,
+      "build_threads": 10,
+      "search": "ef=80",
+      "recall@10": 0.788,
+      "qps": 9588.9,
+      "cpu_ms": 0.1042
+    },
+    {
+      "library": "faiss",
+      "index": "hnsw",
+      "build_seconds": 80.4,
+      "build_threads": 10,
+      "search": "ef=160",
+      "recall@10": 0.8499,
+      "qps": 5055.9,
+      "cpu_ms": 0.1977
+    },
+    {
+      "library": "faiss",
+      "index": "hnsw",
+      "build_seconds": 80.4,
+      "build_threads": 10,
+      "search": "ef=320",
+      "recall@10": 0.8964,
+      "qps": 2535.8,
+      "cpu_ms": 0.3941
+    }
+  ]
+}

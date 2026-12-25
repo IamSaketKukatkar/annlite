@@ -1,0 +1,161 @@
+{
+  "k": 10,
+  "metric": "l2",
+  "base_vectors": 100000,
+  "dim": 128,
+  "queries": 10000,
+  "repeat": 1,
+  "machine": {
+    "load_average_1_5_15_min": [
+      1.44,
+      3.77,
+      8.22
+    ],
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 10,
+    "blas_thread_env": {
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "results": [
+    {
+      "index": "hnsw",
+      "build": {
+        "M": 16,
+        "ef_construction": 200,
+        "heuristic": true
+      },
+      "search": {
+        "ef": 10
+      },
+      "recall@10": 0.7913,
+      "qps": 8998.5,
+      "p50_ms": 0.108,
+      "p99_ms": 0.159,
+      "cpu_ms": 0.111
+    },
+    {
+      "index": "hnsw",
+      "build": {
+        "M": 16,
+        "ef_construction": 200,
+        "heuristic": true
+      },
+      "search": {
+        "ef": 20
+      },
+      "recall@10": 0.9059,
+      "qps": 5914.1,
+      "p50_ms": 0.166,
+      "p99_ms": 0.226,
+      "cpu_ms": 0.169
+    },
+    {
+      "index": "hnsw",
+      "build": {
+        "M": 16,
+        "ef_construction": 200,
+        "heuristic": true
+      },
+      "search": {
+        "ef": 40
+      },
+      "recall@10": 0.9705,
+      "qps": 3497.6,
+      "p50_ms": 0.286,
+      "p99_ms": 0.341,
+      "cpu_ms": 0.286
+    },
+    {
+      "index": "hnsw",
+      "build": {
+        "M": 16,
+        "ef_construction": 200,
+        "heuristic": true
+      },
+      "search": {
+        "ef": 80
+      },
+      "recall@10": 0.9933,
+      "qps": 1918.1,
+      "p50_ms": 0.523,
+      "p99_ms": 0.605,
+      "cpu_ms": 0.521
+    },
+    {
+      "index": "hnsw",
+      "build": {
+        "M": 16,
+        "ef_construction": 200,
+        "heuristic": true
+      },
+      "search": {
+        "ef": 160
+      },
+      "recall@10": 0.999,
+      "qps": 1043.8,
+      "p50_ms": 0.966,
+      "p99_ms": 1.082,
+      "cpu_ms": 0.958
+    },
+    {
+      "index": "hnsw",
+      "build": {
+        "M": 16,
+        "ef_construction": 200,
+        "heuristic": true
+      },
+      "search": {
+        "ef": 320
+      },
+      "recall@10": 0.9999,
+      "qps": 551.2,
+      "p50_ms": 1.832,
+      "p99_ms": 2.02,
+      "cpu_ms": 1.814
+    }
+  ],
+  "indexes": [
+    {
+      "index": "hnsw",
+      "build": {
+        "M": 16,
+        "ef_construction": 200,
+        "heuristic": true
+      },
+      "vectors": 100000,
+      "build_seconds": 124.96,
+      "file_bytes": 65136658,
+      "bytes_per_vector": 651.4,
+      "heap_bytes_after_load": 67398947,
+      "memory": {
+        "vectors": 51200000,
+        "levels": 100000,
+        "links0": 12800000,
+        "cnt0": 200000,
+        "up_off": 400000,
+        "up_links": 422464,
+        "up_cnt": 13202,
+        "visited stamps (rebuilt on load)": 400000
+      },
+      "graph": {
+        "top_layer": 3,
+        "nodes_per_layer": [
+          100000,
+          6187,
+          386,
+          28
+        ],
+        "mean_degree_layer0": 19.75,
+        "max_degree_layer0": 32,
+        "unreachable_layer0": 0,
+        "no_incoming_link_layer0": 0
+      }
+    }
+  ]
+}

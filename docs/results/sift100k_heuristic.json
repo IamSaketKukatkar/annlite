@@ -1,0 +1,54 @@
+{
+  "vectors": 100000,
+  "queries": 1000,
+  "metric": "l2",
+  "M": 16,
+  "ef_construction": 200,
+  "machine": {
+    "load_average_1_5_15_min": [
+      61.69,
+      65.37,
+      41.58
+    ],
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 10,
+    "blas_thread_env": {
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "variants": [
+    {
+      "selection": "heuristic (Algorithm 4)",
+      "build_seconds": 434.6,
+      "mean_degree_layer0": 19.75,
+      "unreachable_layer0": 0,
+      "no_incoming_link_layer0": 0,
+      "recall@10": {
+        "10": 0.7967,
+        "20": 0.9057,
+        "40": 0.9667,
+        "80": 0.9923,
+        "160": 0.9988
+      }
+    },
+    {
+      "selection": "M closest (Algorithm 3)",
+      "build_seconds": 275.3,
+      "mean_degree_layer0": 24.98,
+      "unreachable_layer0": 4,
+      "no_incoming_link_layer0": 4,
+      "recall@10": {
+        "10": 0.7341,
+        "20": 0.8493,
+        "40": 0.9367,
+        "80": 0.9788,
+        "160": 0.9945
+      }
+    }
+  ]
+}
