@@ -128,9 +128,7 @@ def test_random_bit_flips_in_real_index_files_are_detected(kind, built, sift_que
             got = load_index(bad).search(sift_queries[:10], 5, **full(kind))
         except CorruptIndexError as exc:
             detected += 1
-            assert "checksum" in str(exc)
+            assert "checksum" in str(exc) or "padding" in str(exc)
             continue
-        # not detected: must be padding, and answers must be unchanged
-        assert blob[pos] == 0
-        assert np.array_equal(got[0], want[0]) and np.array_equal(got[1], want[1])
-    assert detected >= 24
+        pytest.fail(f"flipped bit at byte {pos} went unnoticed ({got[0].shape})")
+    assert detected == 25 and want[0].shape == (10, 5)

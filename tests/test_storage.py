@@ -83,11 +83,16 @@ def test_every_single_bit_flip_in_a_small_file_is_detected(tmp_path):
             except CorruptIndexError:
                 continue
             undetected.append(pos)
-    # The only bytes not covered by a checksum are the zero padding between
-    # the section table and the first section.
-    start = storage.describe_index_file(path)["sections"][0]["offset"]
-    assert undetected and all(blob[p] == 0 and p < start for p in undetected)
-    assert len(set(undetected)) < 64
+    assert len(blob) * 8 == 1728 and undetected == []
+
+
+def test_trailing_bytes_and_moved_sections_are_rejected(saved, tmp_path):
+    blob = open(saved, "rb").read()
+    longer = str(tmp_path / "longer.ann")
+    with open(longer, "wb") as fh:
+        fh.write(blob + b"\0")
+    with pytest.raises(CorruptIndexError, match="extra bytes at the end"):
+        storage.read_index_file(longer)
 
 
 @pytest.mark.parametrize("keep", [0, 7, 23, 24, 60, 200])

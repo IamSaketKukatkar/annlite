@@ -25,6 +25,10 @@ Design notes:
 * Writes go to a temporary file in the same folder, are flushed with
   ``fsync`` and then moved into place with ``os.replace``. A crash while
   saving leaves the old index or the new one, never half of each.
+* Section offsets must be exactly where this writer would put them, the
+  padding between sections must be zero and the file must end where the last
+  section ends. Together with the checksums this means any single flipped
+  bit anywhere in the file is detected.
 * CRC-32 catches accidental damage (bit rot, truncated copies). It is not a
   signature: someone who edits the file on purpose can fix the checksum too.
 """
@@ -187,6 +191,7 @@ def _read_header(fh, path: str) -> tuple[dict[str, Any], list[tuple], int]:
 
     entries = []
     seen: set[str] = set()
+    expected = data_start  # where the writer would have put the next section
     for i in range(n_sections):
         raw = _ENTRY.unpack_from(table, i * _ENTRY.size)
         name = raw[0].rstrip(b"\0").decode("ascii", "replace")
@@ -200,11 +205,19 @@ def _read_header(fh, path: str) -> tuple[dict[str, Any], list[tuple], int]:
         count = 1
         for s in shape:
             count *= s
-        if count * dtype.itemsize != nbytes or offset < data_start or offset + nbytes > size:
+        if count * dtype.itemsize != nbytes or offset + nbytes > size:
             raise CorruptIndexError(
                 f"{path}: section {name!r} does not fit in the file (truncated or corrupt)"
             )
+        if offset != expected + _pad(expected):
+            raise CorruptIndexError(f"{path}: section {name!r} is not where the layout puts it")
+        expected = offset + nbytes
         entries.append((name, dtype, shape, int(offset), int(nbytes), int(crc32)))
+    if expected != size:
+        raise CorruptIndexError(
+            f"{path}: file is {size} bytes but the header describes {expected} "
+            "(truncated, or extra bytes at the end)"
+        )
     return meta, entries, size
 
 
@@ -214,8 +227,12 @@ def read_index_file(path: str) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
         meta, entries, _ = _read_header(fh, path)
         sections: dict[str, np.ndarray] = {}
         for name, dtype, shape, offset, nbytes, crc32 in entries:
+            # The few alignment bytes before a section are not under any
+            # checksum, so they are required to be zero: with that, no byte
+            # of the file can change without being noticed.
+            if any(fh.read(offset - fh.tell())):
+                raise CorruptIndexError(f"{path}: non-zero padding before section {name!r}")
             arr = np.empty(shape, dtype=dtype)
-            fh.seek(offset)
             if nbytes:
                 got = fh.readinto(memoryview(arr).cast("B"))
                 if got != nbytes:
