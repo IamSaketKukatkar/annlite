@@ -6,13 +6,15 @@ This is the IVFADC index of Jegou, Douze and Schmid (2011). Two ideas stacked:
 * Inside a cell each vector is stored not as 4 bytes per dimension but as
   ``m`` one-byte codes (see :mod:`annlite.pq`). What gets encoded is the
   **residual** ``x - centroid``: the part of the vector the cell's centroid
-  does not already explain. Residuals are small and similar across cells, so
-  the same codebooks describe them much more precisely than they could
-  describe the raw vectors.
+  does not already explain. The paper's argument is that residuals are
+  smaller than the vectors, so the same codebooks describe them more
+  precisely. Measured on SIFT1M (``scripts/pq_residual.py``) the gain is
+  modest and only appears with many cells: with 16 cells residual codes are
+  *worse* than raw ones, with 1,000 cells about 2 % better.
 
 The price is that distances are approximate. If ``store_vectors`` is on, the
 index also keeps the raw vectors and ``rerank=r`` re-scores the best ``r * k``
-candidates exactly. That buys back most of the recall and all of the memory.
+candidates exactly. That buys back most of the recall and gives back all of the memory saving.
 """
 
 from __future__ import annotations

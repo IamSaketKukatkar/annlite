@@ -94,12 +94,15 @@ def machine_info() -> dict[str, Any]:
 def _progress(log: Log | None, label: str) -> Callable[[int, int], None] | None:
     if log is None:
         return None
-    state = {"t0": time.perf_counter(), "last": time.perf_counter()}
+    state = {"t0": time.perf_counter(), "last": time.perf_counter(), "finished": False}
 
     def report(done: int, total: int) -> None:
         now = time.perf_counter()
+        if state["finished"]:
+            return  # the last batch and the end-of-add call can both report 100 %
         if now - state["last"] >= 10.0 or done == total:
             state["last"] = now
+            state["finished"] = done == total
             log(f"  {label}: {done:,}/{total:,} ({now - state['t0']:.0f} s)")
 
     return report

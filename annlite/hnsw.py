@@ -251,7 +251,7 @@ class HNSWIndex(BaseIndex):
 
     def _search_params(self, k: int, params: dict[str, Any]) -> dict[str, Any]:
         ef = params.pop("ef", None)
-        flat_below = params.pop("flat_below", 0.03)
+        flat_below = params.pop("flat_below", 0.05)
         super()._search_params(k, params)
         if ef is None:
             ef = max(k, 64)

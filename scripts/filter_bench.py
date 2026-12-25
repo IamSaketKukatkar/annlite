@@ -6,7 +6,7 @@ For each selectivity (share of ids the filter lets through) a random allowed
 set is drawn, the exact answer over that set is computed, and the HNSW index
 is queried twice: forced to walk the graph (``flat_below=0``) and forced to
 scan the allowed vectors (``flat_below=1``). This is the measurement behind
-the default cut-off ``flat_below=0.03``.
+the default cut-off ``flat_below=0.05``.
 """
 
 from __future__ import annotations
@@ -48,12 +48,10 @@ def main() -> int:
         truth, _ = exact_knn(base[allowed], queries, k, index.metric)
         truth = allowed[truth]
         for mode, flat_below in (("graph walk", 0.0), ("exact scan", 1.0)):
-            found = np.empty((queries.shape[0], k), dtype=np.int64)
+            # One call for all queries: the allowed-slot mask is built once,
+            # as a real caller with a batch of queries would do.
             t0 = time.perf_counter()
-            for i in range(queries.shape[0]):
-                found[i] = index.search(
-                    queries[i], k, allow=allowed, ef=args.ef, flat_below=flat_below
-                )[0][0]
+            found, _ = index.search(queries, k, allow=allowed, ef=args.ef, flat_below=flat_below)
             dt = time.perf_counter() - t0
             recall = bench.recall_at_k(index.metric, base_p, queries_p, found, truth, k)
             row = {
@@ -71,8 +69,6 @@ def main() -> int:
                 f"{row['ms_per_query']:>9.2f}",
                 flush=True,
             )
-    # Note: each call above rebuilds the allowed-slot mask (and for the scan
-    # path the allowed list); real callers pay that once per batch of queries.
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             json.dump(

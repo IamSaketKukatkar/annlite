@@ -55,6 +55,8 @@ def main() -> int:
     ap.add_argument("--pq-m", type=int, default=0)
     ap.add_argument("--build-threads", type=int, default=os.cpu_count())
     ap.add_argument("--skip", default="", help="comma list: hnswlib,faiss,annlite")
+    ap.add_argument("--kinds", default="hnsw,ivf,ivfpq", help="index types to run")
+    ap.add_argument("--queries-limit", type=int, help="use only the first N queries")
     ap.add_argument("--out")
     args = ap.parse_args()
 
@@ -63,8 +65,9 @@ def main() -> int:
 
     k = 10
     base = vecio.read_vectors(args.base)
-    queries = vecio.read_vectors(args.queries)
-    truth = vecio.read_array(args.gt)
+    queries = vecio.read_vectors(args.queries, args.queries_limit)
+    truth = vecio.read_array(args.gt, args.queries_limit)
+    kinds = set(args.kinds.split(","))
     n, dim = base.shape
     base_p, queries_p = prepare(args.metric, base), prepare(args.metric, queries)
     efs = [int(v) for v in args.ef.split(",")]
@@ -99,6 +102,8 @@ def main() -> int:
         for name in sorted(os.listdir(args.annlite_dir)):
             if not name.endswith(".ann") or f"-{args.metric}-n{n}-" not in name:
                 continue
+            if name.split("-")[0] not in kinds:
+                continue
             index = load_index(os.path.join(args.annlite_dir, name))
             if index.kind == "hnsw" and index.M == args.M:
                 for ef in efs:
@@ -121,7 +126,7 @@ def main() -> int:
             del index
 
     # ------------------------------------------------------------- hnswlib
-    if "hnswlib" not in skip:
+    if "hnswlib" not in skip and "hnsw" in kinds:
         space = "l2" if args.metric == "l2" else "cosine"
         h = hnswlib.Index(space=space, dim=dim)
         h.init_index(max_elements=n, ef_construction=args.ef_construction, M=args.M, random_seed=0)
@@ -141,18 +146,19 @@ def main() -> int:
         metric = faiss.METRIC_L2 if args.metric == "l2" else faiss.METRIC_INNER_PRODUCT
         data, qs = (base, queries) if args.metric == "l2" else (base_p, queries_p)
 
-        faiss.omp_set_num_threads(args.build_threads)
-        f = faiss.IndexHNSWFlat(dim, args.M, metric)
-        f.hnsw.efConstruction = args.ef_construction
-        t0 = time.perf_counter()
-        f.add(data)
-        build = time.perf_counter() - t0
-        faiss.omp_set_num_threads(1)
-        for ef in efs:
-            f.hnsw.efSearch = max(ef, k)
-            found, qps = timed(lambda q: f.search(q, k)[1][0], qs, k)
-            record("faiss", "hnsw", build, args.build_threads, f"ef={ef}", found, qps)
-        del f
+        if "hnsw" in kinds:
+            faiss.omp_set_num_threads(args.build_threads)
+            f = faiss.IndexHNSWFlat(dim, args.M, metric)
+            f.hnsw.efConstruction = args.ef_construction
+            t0 = time.perf_counter()
+            f.add(data)
+            build = time.perf_counter() - t0
+            faiss.omp_set_num_threads(1)
+            for ef in efs:
+                f.hnsw.efSearch = max(ef, k)
+                found, qps = timed(lambda q, ix=f: ix.search(q, k)[1][0], qs, k)
+                record("faiss", "hnsw", build, args.build_threads, f"ef={ef}", found, qps)
+            del f
 
         rng = np.random.default_rng(0)
         train_n = min(n, max(100_000, 64 * nlist))
@@ -161,6 +167,8 @@ def main() -> int:
             ("ivf", lambda quant: faiss.IndexIVFFlat(quant, dim, nlist, metric)),
             ("ivfpq", lambda quant: faiss.IndexIVFPQ(quant, dim, nlist, pq_m, 8, metric)),
         ):
+            if label not in kinds:
+                continue
             faiss.omp_set_num_threads(args.build_threads)
             quant = faiss.IndexFlatL2(dim) if args.metric == "l2" else faiss.IndexFlatIP(dim)
             f = make(quant)
