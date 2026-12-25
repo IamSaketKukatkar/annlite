@@ -129,7 +129,7 @@ algorithms:
   connected) but only allowed nodes enter the result heap.
 - The `flat_below` cut-off in `_search_one`: when a filter allows only a few
   percent of the data, walking the graph wades through thousands of
-  forbidden nodes. Below the cut-off (3 % by default, measured in the
+  forbidden nodes. Below the cut-off (5 % by default, measured in the
   README) the allowed vectors are scanned directly, which is exact.
 - `_unlink_from`: undoes a half-finished `add`.
 
@@ -309,9 +309,11 @@ the vectors fit in memory and you want high recall at low latency.
 Three independent checks. First, the exact search is compared with the
 ground-truth file published with the data set, which was computed by other
 people's code; they agree on every query. Second, the approximate indexes
-are compared with hnswlib and FAISS at the same parameters: recall lands
-within about a point at every setting, which would not happen if my graph
-construction or PQ arithmetic were subtly wrong. Third, the planted bugs:
+are compared with hnswlib and FAISS at the same parameters: HNSW recall
+lands within one point of both at every setting on both data sets, which
+would not happen if my graph construction were subtly wrong. IVF and IVF-PQ
+match FAISS within a point on SIFT1M; on GloVe they differ by a few points
+in both directions (different k-means), and the README shows that too. Third, the planted bugs:
 eleven realistic mistakes, each caught by the test battery, so I know the
 tests can fail. What I do not claim is speed. The reference libraries are C++
 with SIMD and are many times faster; the table says by how much.
